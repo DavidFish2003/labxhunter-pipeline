@@ -11,4 +11,4 @@ minutes are free and unlimited.
 - **The run logs are public.** They show progress, such as university and researcher
   names from public sources, but no credentials or contact details.
 
-Runs twice a day; start one by hand from the Actions tab ("Run workflow").
+Runs twice a day and grows the global catalog (every country). Publishing to the app is suspended for now. Start a run by hand from the Actions tab ("Run workflow").

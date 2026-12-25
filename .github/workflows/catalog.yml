@@ -1,6 +1,6 @@
 name: LabXHunter catalog
 
-# Runs the LabXHunter PI catalog pipeline on GitHub's free runners. This repo is
+# Builds the global LabXHunter PI catalog on GitHub's free runners. This repo is
 # public so the minutes are unlimited; the code it runs (FindLabX) stays private and
 # is checked out with a read-only deploy key, and the data lives in Google Drive.
 #
@@ -40,7 +40,8 @@ jobs:
       DATABASE_URL: postgres://postgres:pg@localhost:5432/postgres
       APP_DATABASE_URL: ${{ secrets.DATABASE_URL }}
       CATALOG_MASTER: "1"
-      CATALOG_RESEARCHER_REQUESTS: "2000"   # per run (two runs a day)
+      CATALOG_WAVE: global                  # every country, largest first
+      CATALOG_RESEARCHER_REQUESTS: "6000"   # per run; runs sit either side of OpenAlex's daily reset
       CATALOG_PAPERS_MINUTES: "90"
       CATALOG_SHEETS_PER_RUN: "6"
       CATALOG_DIRECTORY_INSTITUTIONS: "300"
@@ -52,6 +53,10 @@ jobs:
       GOOGLE_CLIENT_SECRET: ${{ secrets.GOOGLE_CLIENT_SECRET }}
       GOOGLE_REFRESH_TOKEN: ${{ secrets.GOOGLE_REFRESH_TOKEN }}
     steps:
+      - name: Free disk space for the database
+        run: |
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL /usr/local/share/boost
+          df -h /
       - name: Check out FindLabX (private, read-only)
         uses: actions/checkout@v4
         with:
@@ -85,7 +90,7 @@ jobs:
             pg_restore --no-owner --no-privileges -d "$DATABASE_URL" /w/catalog.dump
           rm catalog.dump
           npm run catalog -- migrate
-          DATABASE_URL="$APP_DATABASE_URL" CATALOG_MASTER=0 npm run catalog -- migrate
+          df -h /
 
       - name: Pull back what people did in the app
         run: npm run catalog -- pull-back
@@ -105,6 +110,5 @@ jobs:
           ls -lh catalog-out.dump
           npm run catalog -- vault-upload --file=catalog-out.dump
 
-      - name: Publish the app slice to Supabase
-        if: always() && steps.save.outcome == 'success'
-        run: npm run catalog -- publish
+      # Publishing to the app (npm run catalog -- publish) is suspended while the
+      # global database is built; the app keeps its current data.
