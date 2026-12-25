@@ -43,7 +43,7 @@ jobs:
       CATALOG_WAVE: global                  # every country, largest first
       CATALOG_RESEARCHER_REQUESTS: "6000"   # per run; runs sit either side of OpenAlex's daily reset
       CATALOG_PAPERS_MINUTES: "90"
-      CATALOG_SHEETS_PER_RUN: "6"
+      CATALOG_SHEETS_MINUTES: "60"          # sheets: least recently synced countries first, for an hour
       CATALOG_DIRECTORY_INSTITUTIONS: "300"
       CATALOG_REFRESH_LIMIT: "5000"
       CATALOG_HOMEPAGES_LIMIT: "3000"
