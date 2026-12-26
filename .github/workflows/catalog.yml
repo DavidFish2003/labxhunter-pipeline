@@ -44,7 +44,9 @@ jobs:
       CATALOG_RESEARCHER_REQUESTS: "6000"   # per run; runs sit either side of OpenAlex's daily reset
       CATALOG_PAPERS_MINUTES: "90"
       CATALOG_SHEETS_MINUTES: "60"          # sheets: least recently synced countries first, for an hour
-      CATALOG_DIRECTORY_INSTITUTIONS: "300"
+      CATALOG_DIRECTORY_INSTITUTIONS: "2000" # upper limit; the time box usually ends it first
+      CATALOG_DIRECTORY_CONCURRENCY: "25"   # university sites open at once
+      UV_THREADPOOL_SIZE: "64"              # Node looks up only 4 host names at a time by default
       CATALOG_REFRESH_LIMIT: "5000"
       CATALOG_HOMEPAGES_LIMIT: "3000"
       NODE_OPTIONS: --max-old-space-size=12288
